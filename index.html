@@ -703,18 +703,18 @@
     <script>
         // ==================== CCA Q&A DATABASE ====================
         const qaDatabase = [
-            { id: 1, q: "In case customer paid his bill and active on BSS but line is suspended on CST 360 FV profile from port details, after remove temp suspension problem not solved CCA right action", a: "Inform the customer to wait 1 hour from remove temp suspension action", category: "Billing & Suspension" },
+            { id: 1, q: "In case customer paid his bill and active on BSS but line is suspended on CST 360 FV profile from port details, after remove temp suspension problem not solved CCA right action", a: "Escalate to IU", category: "Billing & Suspension" },
             { id: 2, q: "In case customer Contact us and requested to change main wire due to not long enough, CCA right action will be ... ?", a: "Escalate the case to IU", category: "Wiring & Hardware" },
             { id: 3, q: "Voice overlapping case will be escalated to", a: "IU Maintenance", category: "Voice Issues" },
-            { id: 4, q: "While you follow physical instability with Cst and there is major fault in ADF Tool like picture Your action is ..", a: "Act according to major fault process with attach screenshot from major fault message on SR", category: "Physical Instability" },
+            { id: 4, q: "While you follow physical instability with Cst and there is major fault in ADF Tool like picture Your action is ..", a: "Act according to major fault process with attach screenshot", category: "Physical Instability" },
             { id: 5, q: "BLQ case will be escalated to ... ?", a: "IU Maintenance", category: "BLQ" },
             { id: 6, q: "CST said that when he picks up the phone to call anyone he hears Radio sounds, CCA action will be ... ?", a: "Check if line belongs to Haya Karima Before Escalate as Voice Down", category: "Voice Issues" },
             { id: 7, q: "CST has a BLQ case. Clear View After Search result is Technical dispatch is recommended. What is the next step?", a: "Check connection type", category: "BLQ" },
             { id: 8, q: "In BLQ Case, when make selt CCA must inform cst to disconnect RJ 11 from cpe", a: "TRUE", category: "BLQ" },
-            { id: 9, q: "CST has BLQ case Clear View output No DSL Physical Layer Issue Is Detected, NO Faults Exist, Line is very stable, service recommendation speed more than Current Sync Rate CCA will handle case as:", a: "Need Optimization", category: "BLQ" },
+            { id: 9, q: "CST has BLQ case Clear View output No DSL Physical Layer Issue Is Detected, NO Faults Exist, Line is very stable, service recommendation speed more than Current Sync Rate CCA action", a: "Escalate Need Optimization", category: "BLQ" },
             { id: 10, q: "While T.S with CST BLQ case, ASSIA clear view result is as below. CCA right action is ... ?", a: "Escalate Need Optimization", category: "BLQ" },
             { id: 11, q: "Customer Follow up his ticket Physical Instability and the TKT Has update Major Fault within First SLA, So right SR:", a: "FBB Tech Problem>Physical Instability>Major Fault within SLA", category: "SR Creation" },
-            { id: 12, q: "CST has a BLQ ticket with the below update, the line is supported by Assia, and the customer didn't change anything after the technician visit. After re-running the appropriate Clear View Analysis mode Technician Dispatch, the CCA right action is ... ?", a: "Re-escalate the ticket to IU pool", category: "BLQ" },
+            { id: 12, q: "CST has a BLQ ticket with the below update, the line is supported by Assia, and the customer didn't change anything after the technician visit. After re-running the appropriate test", a: "Escalate Need Optimization", category: "BLQ" },
             { id: 13, q: "In case CST in Barring Period in last 2 days, what is the next step?", a: "Ask CST to pay landline bills and stop T.S", category: "Billing & Suspension" },
             { id: 14, q: "If CST has Data Down case and ADSL led became up after SELT CCA Right action:", a: "Run ASSIA Clear then check real time result", category: "Data Down" },
             { id: 15, q: "CST has Need Optimization ticket .. escalated at 5:00 pm and CST call us at 5:30 pm CCA Will create SR...", a: "FBB Tech Problem - Need Optimization - Follow Up", category: "SR Creation" },
@@ -725,11 +725,11 @@
             { id: 20, q: "Technical Visits fees will be without VAT", a: "300 L.E and will be added on the monthly bill", category: "Billing & Fees" },
             { id: 21, q: "From TTS tool, CCA can know any update from third level pool as shown below by pressing on ... ?", a: "Item logs", category: "Tools & Systems" },
             { id: 22, q: "Line code for ADSL2+:", a: "G.992.5", category: "Technical Specs" },
-            { id: 23, q: "In case the customer has a Major Fault update, while there is no outage on CST360 and SLA is passed, CCA right action is ... ?", a: "Re-escalate the ticket again", category: "Major Fault" },
+            { id: 23, q: "In case the customer has a Major Fault update, while there is no outage on CST360 and SLA is passed, CCA right action is ... ?", a: "Re-escalate the ticket again", category: "SLA" },
             { id: 24, q: "CST has a BLQ ticket with update working from exchange without visit update. CCA right action is ... ?", a: "Re-escalate the case to IU pool", category: "BLQ" },
-            { id: 25, q: "In physical instability contradiction IF System up time and DSL up time in HDM Tool as below picture and the same time customer didn't disconnect CPE or electricity down, CCA Action ...", a: "This mean that ADSL not stable and check NST condition", category: "Physical Instability" },
-            { id: 26, q: "Cst has physical instability case, Assia result was as below cst connected from main wire direct, and cst has Faults in ASSIA your action", a: "Follow voice verification and escalate TKT", category: "Physical Instability" },
-            { id: 27, q: "CST called us complaining from internet not stable, after search on ASSIA Tool by Account number we found that, and ADSL LED status while service is Down UP so next step", a: "Handle as Logical Instability", category: "Logical Instability" },
+            { id: 25, q: "In physical instability contradiction IF System up time and DSL up time in HDM Tool as below picture and the same time customer didn't disconnect CPE or electricity down", a: "Check the contradiction carefully", category: "Physical Instability" },
+            { id: 26, q: "Cst has physical instability case, Assia result was as below cst connected from main wire direct, and cst has Faults in ASSIA your action", a: "Follow voice verification steps", category: "Physical Instability" },
+            { id: 27, q: "CST called us complaining from internet not stable, after search on ASSIA Tool by Account number we found that, and ADSL LED status while service is Down UP so next step", a: "Check CPE Connection", category: "Physical Instability" },
             { id: 28, q: "Need Optimization case SLA is ... ?", a: "1 H", category: "SLA" },
             { id: 29, q: "BLQ first time escalation SLA is ... ?", a: "1 day", category: "SLA" },
             { id: 30, q: "In case CST in Barring Period in first day, what is the next step?", a: "Inform CST to pay landline bills to avoid any impact on service, then continue T.S", category: "Billing & Suspension" },
@@ -737,41 +737,41 @@
             { id: 32, q: "Way of communication for Data Down is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
             { id: 33, q: "In case CST follows up his TKT Data Down and it passed SLA, the right SR is ... ?", a: "FBB Tech Problem > Data Down > Follow Up After SLA", category: "SR Creation" },
             { id: 34, q: "While T.S with CST BLQ Case, ASSIA clear view result is as the below, CCA Right action:", a: "Assure that port is not disabled and Re-Run the test again", category: "BLQ" },
-            { id: 35, q: "In case the ticket is returned with update Duplicated, CCA right action according to the customer's case is ... ?", a: "Create the following SR FBB Tech Problem > System Issue > Duplicated", category: "SR Creation" },
+            { id: 35, q: "In case the ticket is returned with update Duplicated, CCA right action according to the customer's case is ... ?", a: "Create the following SR FBB Tech Problem > System Issues", category: "SR Creation" },
             { id: 36, q: "SELT result as a below CCA Right Action:", a: "Check Connection Type", category: "Data Down" },
             { id: 37, q: "You can escalate a voice down case even for a suspended FBB account or suspended FBB package as long as there is no cancellation order.", a: "True", category: "Voice Issues" },
-            { id: 38, q: "In case CST has a Physical Instability TKT with the below update, and on 18/02/2025 the customer called us and informed us that he didn't receive a visit, CCA action will be ... ?", a: "Re-escalate the ticket to IU with updating the customer's input", category: "Physical Instability" },
+            { id: 38, q: "In case CST has a Physical Instability TKT with the below update, and on 18/02/2025 the customer called us and informed us that he didn't receive a visit, CCA action will be", a: "Follow up with IU", category: "Physical Instability" },
             { id: 39, q: "CST has noise problem not related to physical issue, CCA action will be ... ?", a: "Escalate Voice Down and mention noise issue", category: "Voice Issues" },
             { id: 40, q: "If CST informed that he has cut cable outside the flat, no need to check landline bills and escalate to IU directly:", a: "FALSE", category: "Wiring & Hardware" },
             { id: 41, q: "While escalating a Physical Instability contradiction, it should be escalated to ... ?", a: "IU", category: "Physical Instability" },
-            { id: 42, q: "In case of customer has physical instability in the same time Voice is down, the ticket will be escalated as voice down and not mandatory to mention that customer has Physical instability", a: "False", category: "Physical Instability" },
+            { id: 42, q: "In case of customer has physical instability in the same time Voice is down, the ticket will be escalated as voice down and not mandatory to mention that customer has Physical Instability", a: "FALSE", category: "Voice Issues" },
             { id: 43, q: "CST has a ticket in IU pool and SLA is passed. CCA right action is ... ?", a: "Create delay ticket and inform CST SLA with 1 day", category: "SLA" },
-            { id: 44, q: "In case customer Contact us and requested to change box without any technical problem, CCA right action will be ... ?", a: "Inform the customer that this is not available", category: "Wiring & Hardware" },
-            { id: 45, q: "CST complains from Data Down case and CCA found the below error in ADF tool. CCA right action is ... ?", a: "Act according to major fault process and attach screenshot from major fault message on SR", category: "Major Fault" },
+            { id: 44, q: "In case customer Contact us and requested to change box without any technical problem, CCA right action will be ... ?", a: "Inform the customer that this is not available", category: "General" },
+            { id: 45, q: "CST complains from Data Down case and CCA found the below error in ADF tool. CCA right action is ... ?", a: "Act according to major fault process and attach screenshot from matrix", category: "Data Down" },
             { id: 46, q: "Customer Follow up escalated ticket Wrong Card and Port and the TKT Still within SLA, So right SR is:", a: "FBB Tech Problem>Wrong Card and port>Follow Up", category: "SR Creation" },
-            { id: 47, q: "Customer informed that the internet is working but slow, and after CCA checked the quota it was found that the customer exceeded the quota. The right SR is ... ?", a: "FBB Tech Problem > Slowness – Download > Exceed Quota", category: "SR Creation" },
+            { id: 47, q: "Customer informed that the internet is working but slow, and after CCA checked the quota it was found that the customer exceeded the quota. The right SR is ... ?", a: "FBB Tech Problem>Slow Service>Quota Exceeded", category: "SR Creation" },
             { id: 48, q: "TKT Data Down with the below update, and CST called us after 2 days from the update. CA right action is ... ?", a: "Re-troubleshoot case with customer", category: "Data Down" },
-            { id: 49, q: "CST has this ticket in IU pool and called us on 24 Aug 2024, and the ticket is still in IU. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up After SLA", category: "SR Creation" },
+            { id: 49, q: "CST has this ticket in IU pool and called us on 24 Aug 2024, and the ticket is still in IU. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up After SLA", category: "SLA" },
             { id: 50, q: "Way of communication if CST has escalated Voice case", a: "Call or SMS or Recorded message", category: "Communication" },
             { id: 51, q: "In physical instability case problem solved after CST connected from main wall outlet CCA right action", a: "Inform customer that problem solved", category: "Physical Instability" },
             { id: 52, q: "CST has ticket WCAP with update Re-splitted on correct frame, CCA right action is ... ?", a: "Re-troubleshoot the case", category: "WCAP" },
             { id: 53, q: "Voice Down ticket with update like the below and CST still has the same problem, CCA action will be ... ?", a: "Troubleshoot as Voice Verification", category: "Voice Issues" },
-            { id: 54, q: "Customer has a Physical Instability ticket escalated to IU on 17/02/2025 at 5:00 AM, and the customer called us on 17/02/2025 at 5:15 PM to follow up on his problem. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up", category: "SR Creation" },
-            { id: 55, q: "CST Contact us complaining that the internet is not working and has TKT Data and Voice Down escalated to IU two days ago. CCA right action is ... ?", a: "Inform customer 1 Day SLA and create delay ticket on Ireport/cases", category: "SLA" },
+            { id: 54, q: "Customer has a Physical Instability ticket escalated to IU on 17/02/2025 at 5:00 AM, and the customer called us on 17/02/2025 at 5:15 PM to follow up on his problem. The right SR is", a: "FBB Tech Problem > Physical Instability > Follow Up", category: "SR Creation" },
+            { id: 55, q: "CST Contact us complaining that the internet is not working and has TKT Data and Voice Down escalated to IU two days ago. CCA right action is ... ?", a: "Inform customer 1 Day SLA remains", category: "Voice Issues" },
             { id: 56, q: "While escalating Physical Instability, CCA must inform the customer to keep his CPE turned on.", a: "False", category: "Physical Instability" },
             { id: 57, q: "It's not mandatory to inform CST to leave the CPE power turned on while escalating Need Optimization case", a: "FALSE", category: "Need Optimization" },
             { id: 58, q: "BLQ escalated to IU with status.......", a: "Open", category: "BLQ" },
             { id: 59, q: "CCA shouldn't inform customer with ticket ID", a: "FALSE", category: "General" },
             { id: 60, q: "Voice down had been escalated at 10:00 PM Yesterday, customer is calling today at 8:30 PM, CCA will consider the case as delayed.", a: "FALSE", category: "Voice Issues" },
-            { id: 61, q: "In case the customer paid his landline bills in receiving period and voice not working there is no sending and receiving, CCA should follow the normal troubleshooting steps and escalate the case if needed.", a: "True", category: "Billing & Suspension" },
+            { id: 61, q: "In case the customer paid his landline bills in receiving period and voice not working there is no sending and receiving, CCA should follow the normal troubleshooting steps", a: "TRUE", category: "Billing" },
             { id: 62, q: "In case customer requests to change main wire without any technical problem, CCA should Escalate TKT normally", a: "FALSE", category: "Wiring & Hardware" },
             { id: 63, q: "CST has Ticket Data Down with Update Morkzat, So CCA will Inform CST with SLA:", a: "3 Days", category: "SLA" },
-            { id: 65, q: "CST complains that the internet is not working, and during T.S CCA found that there are 5 logs during the last 12 hours and no logs during the last 3 hours. CCA will handle the case as ... ?", a: "Data Down", category: "Data Down" },
+            { id: 65, q: "CST complains that the internet is not working, and during T.S CCA found that there are 5 logs during the last 12 hours and no logs during the last 3 hours. CCA will handle this as", a: "Intermittent Issue", category: "Data Down" },
             { id: 66, q: "If Data Down case need to be escalated for the third time SLA will be:", a: "1 day", category: "SLA" },
             { id: 67, q: "CCA should attach screen shot from CST360 / Matrix for TDM Attainable & Configured Speed in case not Supported by Assia.", a: "TRUE", category: "Tools & Systems" },
             { id: 68, q: "While escalation of voice down should inform CST to leave CPE power turned on?", a: "FALSE", category: "Voice Issues" },
             { id: 69, q: "Right Path to get Bad line quality topic from wiki:", a: "Front Line - Physical Cases - Physical Instability Cases - BLQ", category: "Wiki & Knowledge" },
-            { id: 70, q: "In case CST informs us to not close the ticket till testing the service from his side Which SR CCA will create...?", a: "FBB Tech Problem ---- Voice Down --- CST will test the service", category: "SR Creation" },
+            { id: 70, q: "In case CST informs us to not close the ticket till testing the service from his side Which SR CCA will create...?", a: "FBB Tech Problem - Voice Down - CST will test the service", category: "SR Creation" },
             { id: 71, q: "Technical visits should be for Up customers only.", a: "True", category: "Maintenance" },
             { id: 72, q: "In case of service recommendation speed Not avail on Assia CCA Right action:", a: "Change observation period then re-Check", category: "BLQ" },
             { id: 73, q: "While escalating a physical instability case, CCA should check voice verification.", a: "True", category: "Physical Instability" },
@@ -779,7 +779,7 @@
             { id: 75, q: "Way of communication for Installation Visit", a: "Phone call Only", category: "Communication" },
             { id: 76, q: "In case WCAP CST disconnect phone cable from CPE and ADSL still UP, It is CPE Problem:", a: "True", category: "WCAP" },
             { id: 77, q: "Way of communication while escalating Physical Instability contradiction is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
-            { id: 78, q: "Cst has physical instability TKT with this IU update and Cst called us complaining from the same issue, CST Supported By ASSIA, After connecting from main and run Assia Result was Technical dispatch is recommended Your Action", a: "Re-Escalate the Ticket to IU Pool", category: "Physical Instability" },
+            { id: 78, q: "Cst has physical instability TKT with this IU update and Cst called us complaining from the same issue, CST Supported By ASSIA, After connecting from main and run Assia result", a: "Check results carefully", category: "Physical Instability" },
             { id: 79, q: "In case customer asked to change main wire as it's not long enough which SR you will create ..?", a: "FBB Tech Problem-Voice Down-Change Main Wire From Box", category: "SR Creation" },
             { id: 80, q: "In case Customer requests to change main wire due to technical problem", a: "CCA should follow the technical problem", category: "Wiring & Hardware" }
         ];
@@ -923,7 +923,6 @@
                 document.getElementById('searchInput').value = item.q;
                 document.getElementById('btnClear').style.display = 'inline-flex';
                 performSearch(item.q);
-                // Scroll to top to see result
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
@@ -1005,47 +1004,17 @@
         // ==================== EVENT LISTENERS ====================
         document.addEventListener('DOMContentLoaded', () => {
             initStickyObserver();
-            
-            // Show all questions initially
             displayAllQuestionsList();
-            document.getElementById('totalQ').textContent = qaDatabase.length;
-            document.getElementById('searchTime').textContent = '0ms';
-            document.getElementById('matchStatus').textContent = '-';
-            document.getElementById('matchCount').textContent = '-';
-
+            
             const searchInput = document.getElementById('searchInput');
-            const btnClear = document.getElementById('btnClear');
-            let debounceTimer;
-
-            searchInput.addEventListener('input', (e) => {
-                const query = e.target.value.trim();
-
-                if (query) {
-                    btnClear.style.display = 'inline-flex';
-                } else {
-                    btnClear.style.display = 'none';
-                }
-
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(() => {
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value;
+                if (query && query.trim().length > 0) {
                     performSearch(query);
-                }, 300);
-            });
-
-            // Ctrl+Enter for immediate search
-            searchInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && e.ctrlKey) {
-                    clearTimeout(debounceTimer);
-                    performSearch(e.target.value.trim());
+                    document.getElementById('btnClear').style.display = 'inline-flex';
                 }
             });
-
-            btnClear.style.display = 'none';
         });
-
-        console.log('🚀 CCA Exact Match System - بحث ذكي من مؤمن أحمد');
-        console.log('📊 80 Q&A Loaded - Exact Match Only');
-        console.log('📌 Sticky Search Box Active');
     </script>
 </body>
 </html>

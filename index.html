@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث ذكي من مؤمن أحمد - CCA Technical Support System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1a56db;
+            --secondary: #7c3aed;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --gradient: linear-gradient(135deg, #1a56db, #7c3aed);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 15px;
+            direction: ltr;
+        }
+
+        /* Brand Watermark */
+        .brand-watermark {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            color: rgba(255,255,255,0.08);
+            font-size: 0.8em;
+            font-weight: 600;
+            z-index: 0;
+            pointer-events: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 15px;
+            padding: 15px 0;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 8px 22px;
+            margin-bottom: 12px;
+        }
+
+        .brand-logo .icon {
+            font-size: 1.8em;
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.6));
+        }
+
+        .brand-logo .brand-name {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 3px;
+        }
+
+        header .subtitle {
+            color: #94a3b8;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.72em;
+            color: #94a3b8;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        /* ============ STICKY SEARCH CONTAINER ============ */
+        .search-wrapper {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            margin-bottom: 18px;
+        }
+
+        .search-container {
+            background: rgba(255,255,255,0.98);
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(20px);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .search-wrapper.is-sticky .search-container {
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 0 2px rgba(59, 130, 246, 0.3);
+        }
+
+        .search-label {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 18px;
+            color: #3b82f6;
+            font-size: 1.2em;
+            z-index: 2;
+        }
+
+        #searchInput {
+            width: 100%;
+            min-height: 65px;
+            padding: 16px 45px 16px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            background: #f8fafc;
+            color: var(--text);
+            resize: vertical;
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: white;
+        }
+
+        #searchInput::placeholder {
+            color: #94a3b8;
+            font-size: 0.95em;
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .btn-clear {
+            padding: 8px 16px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-clear:hover {
+            background: #fecaca;
+        }
+
+        .btn-show-all {
+            padding: 8px 16px;
+            background: #e0e7ff;
+            color: #3730a3;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-show-all:hover {
+            background: #c7d2fe;
+        }
+
+        .search-info-badge {
+            font-size: 0.78em;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .match-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-left: auto;
+        }
+
+        .match-found {
+            background: #dcfce7;
+            color: #166534;
+            animation: pulse 1.5s infinite;
+        }
+
+        .match-not-found {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* ============ RESULT AREA ============ */
+        .result-area {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 200px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Found State */
+        .result-found {
+            border-left: 6px solid #059669;
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+        }
+
+        .result-found-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dcfce7;
+        }
+
+        .result-found-header .icon-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3em;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .result-found-header .found-text {
+            flex: 1;
+        }
+
+        .result-found-header .found-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .result-found-header .found-subtitle {
+            font-size: 0.8em;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .result-found-header .question-number {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+
+        .question-display {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-display-label {
+            font-size: 0.75em;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .question-display-text {
+            font-size: 0.95em;
+            color: #1e293b;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .answer-display {
+            background: #f0fdf4;
+            border-radius: 14px;
+            padding: 20px;
+            border: 2px solid #bbf7d0;
+            position: relative;
+        }
+
+        .answer-display::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 20px;
+            width: 14px;
+            height: 14px;
+            background: #f0fdf4;
+            border-left: 2px solid #bbf7d0;
+            border-top: 2px solid #bbf7d0;
+            transform: rotate(45deg);
+        }
+
+        .answer-display-label {
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #059669;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .answer-display-text {
+            font-size: 1.05em;
+            color: #1e293b;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .answer-category {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 14px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: 600;
+        }
+
+        /* Not Found State */
+        .result-not-found {
+            text-align: center;
+            padding: 50px 30px;
+            border-left: 6px solid #dc2626;
+            background: linear-gradient(135deg, #ffffff, #fef2f2);
+        }
+
+        .result-not-found .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #fee2e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .result-not-found i {
+            font-size: 2.5em;
+            color: #dc2626;
+        }
+
+        .result-not-found h3 {
+            color: #991b1b;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+
+        .result-not-found p {
+            color: #64748b;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Initial State - Show All */
+        .result-all {
+            border-left: 6px solid #3b82f6;
+        }
+
+        .result-all-grid {
+            display: grid;
+            gap: 10px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .result-all-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .result-all-grid::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .result-all-grid::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .result-all-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            text-align: left;
+        }
+
+        .result-all-item:hover {
+            background: #e0e7ff;
+            border-color: #3b82f6;
+            transform: translateX(4px);
+        }
+
+        .result-all-item .item-num {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+
+        .result-all-item .item-text {
+            font-size: 0.85em;
+            color: #1e293b;
+            font-weight: 500;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .result-all-item .item-category {
+            font-size: 0.7em;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .result-all-header {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #3b82f6;
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            color: rgba(255,255,255,0.35);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8em;
+        }
+
+        .footer-brand strong {
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5em; }
+            .search-container { padding: 15px; }
+            #searchInput { min-height: 55px; font-size: 0.9em; }
+            .search-wrapper { top: 5px; }
+            .result-area { padding: 20px; }
+            .result-all-item { padding: 10px 12px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            header h1 { font-size: 1.2em; }
+            .brand-logo { padding: 6px 14px; }
+            .brand-logo .brand-name { font-size: 0.9em; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+            .stat-card { padding: 8px; }
+            .stat-value { font-size: 1.1em; }
+            .search-wrapper { top: 3px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Brand Watermark -->
+    <div class="brand-watermark">© بحث ذكي من مؤمن أحمد</div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand-logo">
+                <i class="fas fa-microchip icon"></i>
+                <span class="brand-name">بحث ذكي من مؤمن أحمد</span>
+            </div>
+            <h1>CCA Technical Support - Exact Match System</h1>
+            <div class="subtitle">
+                <span>⚡ 80 Q&A</span>
+                <span>•</span>
+                <span>🎯 Exact Match Only</span>
+                <span>•</span>
+                <span>🚀 Instant Result</span>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalQ">80</div>
+                <div class="stat-label">📚 Total Q&A</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="searchTime">0ms</div>
+                <div class="stat-label">⚡ Speed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="matchStatus">-</div>
+                <div class="stat-label">🎯 Status</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="matchCount">-</div>
+                <div class="stat-label">📊 Match</div>
+            </div>
+        </div>
+
+        <!-- STICKY SEARCH WRAPPER -->
+        <div class="search-wrapper" id="searchWrapper">
+            <div class="search-container">
+                <div class="search-label">
+                    <i class="fas fa-search"></i> Search Your CCA Scenario (Exact Match)
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-keyboard search-icon"></i>
+                    <textarea 
+                        id="searchInput" 
+                        placeholder="Paste the exact CCA scenario here...&#10;&#10;The system will find the EXACT match from 80 Q&A"
+                        autocomplete="off"
+                        rows="3"
+                    ></textarea>
+                </div>
+                <div class="search-actions">
+                    <button class="btn-clear" onclick="clearSearch()" id="btnClear" style="display:none;">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                    <button class="btn-show-all" onclick="showAllQuestions()" id="btnShowAll">
+                        <i class="fas fa-list"></i> Show All Questions
+                    </button>
+                    <span class="search-info-badge" id="searchStatus">
+                        <i class="fas fa-info-circle"></i> Type or paste exact question
+                    </span>
+                    <span class="match-indicator" id="matchIndicator" style="display:none;"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT AREA -->
+        <div id="resultArea" class="result-area">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-brand">
+            © 2025 <strong>بحث ذكي من مؤمن أحمد</strong> — جميع الحقوق محفوظة
+        </div>
+    </div>
+
+    <script>
+        // ==================== CCA Q&A DATABASE ====================
+        const qaDatabase = [
+            { id: 1, q: "In case customer paid his bill and active on BSS but line is suspended on CST 360 FV profile from port details, after remove temp suspension problem not solved CCA right action", a: "Inform the customer to wait 1 hour from remove temp suspension action", category: "Billing & Suspension" },
+            { id: 2, q: "In case customer Contact us and requested to change main wire due to not long enough, CCA right action will be ... ?", a: "Escalate the case to IU", category: "Wiring & Hardware" },
+            { id: 3, q: "Voice overlapping case will be escalated to", a: "IU Maintenance", category: "Voice Issues" },
+            { id: 4, q: "While you follow physical instability with Cst and there is major fault in ADF Tool like picture Your action is ..", a: "Act according to major fault process with attach screenshot from major fault message on SR", category: "Physical Instability" },
+            { id: 5, q: "BLQ case will be escalated to ... ?", a: "IU Maintenance", category: "BLQ" },
+            { id: 6, q: "CST said that when he picks up the phone to call anyone he hears Radio sounds, CCA action will be ... ?", a: "Check if line belongs to Haya Karima Before Escalate as Voice Down", category: "Voice Issues" },
+            { id: 7, q: "CST has a BLQ case. Clear View After Search result is Technical dispatch is recommended. What is the next step?", a: "Check connection type", category: "BLQ" },
+            { id: 8, q: "In BLQ Case, when make selt CCA must inform cst to disconnect RJ 11 from cpe", a: "TRUE", category: "BLQ" },
+            { id: 9, q: "CST has BLQ case Clear View output No DSL Physical Layer Issue Is Detected, NO Faults Exist, Line is very stable, service recommendation speed more than Current Sync Rate CCA will handle case as:", a: "Need Optimization", category: "BLQ" },
+            { id: 10, q: "While T.S with CST BLQ case, ASSIA clear view result is as below. CCA right action is ... ?", a: "Escalate Need Optimization", category: "BLQ" },
+            { id: 11, q: "Customer Follow up his ticket Physical Instability and the TKT Has update Major Fault within First SLA, So right SR:", a: "FBB Tech Problem>Physical Instability>Major Fault within SLA", category: "SR Creation" },
+            { id: 12, q: "CST has a BLQ ticket with the below update, the line is supported by Assia, and the customer didn't change anything after the technician visit. After re-running the appropriate Clear View Analysis mode Technician Dispatch, the CCA right action is ... ?", a: "Re-escalate the ticket to IU pool", category: "BLQ" },
+            { id: 13, q: "In case CST in Barring Period in last 2 days, what is the next step?", a: "Ask CST to pay landline bills and stop T.S", category: "Billing & Suspension" },
+            { id: 14, q: "If CST has Data Down case and ADSL led became up after SELT CCA Right action:", a: "Run ASSIA Clear then check real time result", category: "Data Down" },
+            { id: 15, q: "CST has Need Optimization ticket .. escalated at 5:00 pm and CST call us at 5:30 pm CCA Will create SR...", a: "FBB Tech Problem - Need Optimization - Follow Up", category: "SR Creation" },
+            { id: 16, q: "In case TDM customer has recorded message while line is active on BSS, CCA will escalate voice down normal.", a: "TRUE", category: "Voice Issues" },
+            { id: 17, q: "No need to check Faults Existence before escalate physical instability", a: "True", category: "Physical Instability" },
+            { id: 18, q: "CST has Data Down case, after Check SELT result was 0M as a below CCA Right Action:", a: "Mention in TTS then check final result step and Escalate to IU", category: "Data Down" },
+            { id: 19, q: "During the maintenance visit, Technician Should check the internal wiring or Change CPE:", a: "FALSE", category: "Maintenance" },
+            { id: 20, q: "Technical Visits fees will be without VAT", a: "300 L.E and will be added on the monthly bill", category: "Billing & Fees" },
+            { id: 21, q: "From TTS tool, CCA can know any update from third level pool as shown below by pressing on ... ?", a: "Item logs", category: "Tools & Systems" },
+            { id: 22, q: "Line code for ADSL2+:", a: "G.992.5", category: "Technical Specs" },
+            { id: 23, q: "In case the customer has a Major Fault update, while there is no outage on CST360 and SLA is passed, CCA right action is ... ?", a: "Re-escalate the ticket again", category: "Major Fault" },
+            { id: 24, q: "CST has a BLQ ticket with update working from exchange without visit update. CCA right action is ... ?", a: "Re-escalate the case to IU pool", category: "BLQ" },
+            { id: 25, q: "In physical instability contradiction IF System up time and DSL up time in HDM Tool as below picture and the same time customer didn't disconnect CPE or electricity down, CCA Action ...", a: "This mean that ADSL not stable and check NST condition", category: "Physical Instability" },
+            { id: 26, q: "Cst has physical instability case, Assia result was as below cst connected from main wire direct, and cst has Faults in ASSIA your action", a: "Follow voice verification and escalate TKT", category: "Physical Instability" },
+            { id: 27, q: "CST called us complaining from internet not stable, after search on ASSIA Tool by Account number we found that, and ADSL LED status while service is Down UP so next step", a: "Handle as Logical Instability", category: "Logical Instability" },
+            { id: 28, q: "Need Optimization case SLA is ... ?", a: "1 H", category: "SLA" },
+            { id: 29, q: "BLQ first time escalation SLA is ... ?", a: "1 day", category: "SLA" },
+            { id: 30, q: "In case CST in Barring Period in first day, what is the next step?", a: "Inform CST to pay landline bills to avoid any impact on service, then continue T.S", category: "Billing & Suspension" },
+            { id: 31, q: "CST Contact us and has WCAP at the same time and has voice down. What is your action?", a: "Escalate voice problem and mention the WCAP problem", category: "Voice Issues" },
+            { id: 32, q: "Way of communication for Data Down is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
+            { id: 33, q: "In case CST follows up his TKT Data Down and it passed SLA, the right SR is ... ?", a: "FBB Tech Problem > Data Down > Follow Up After SLA", category: "SR Creation" },
+            { id: 34, q: "While T.S with CST BLQ Case, ASSIA clear view result is as the below, CCA Right action:", a: "Assure that port is not disabled and Re-Run the test again", category: "BLQ" },
+            { id: 35, q: "In case the ticket is returned with update Duplicated, CCA right action according to the customer's case is ... ?", a: "Create the following SR FBB Tech Problem > System Issue > Duplicated", category: "SR Creation" },
+            { id: 36, q: "SELT result as a below CCA Right Action:", a: "Check Connection Type", category: "Data Down" },
+            { id: 37, q: "You can escalate a voice down case even for a suspended FBB account or suspended FBB package as long as there is no cancellation order.", a: "True", category: "Voice Issues" },
+            { id: 38, q: "In case CST has a Physical Instability TKT with the below update, and on 18/02/2025 the customer called us and informed us that he didn't receive a visit, CCA action will be ... ?", a: "Re-escalate the ticket to IU with updating the customer's input", category: "Physical Instability" },
+            { id: 39, q: "CST has noise problem not related to physical issue, CCA action will be ... ?", a: "Escalate Voice Down and mention noise issue", category: "Voice Issues" },
+            { id: 40, q: "If CST informed that he has cut cable outside the flat, no need to check landline bills and escalate to IU directly:", a: "FALSE", category: "Wiring & Hardware" },
+            { id: 41, q: "While escalating a Physical Instability contradiction, it should be escalated to ... ?", a: "IU", category: "Physical Instability" },
+            { id: 42, q: "In case of customer has physical instability in the same time Voice is down, the ticket will be escalated as voice down and not mandatory to mention that customer has Physical instability", a: "False", category: "Physical Instability" },
+            { id: 43, q: "CST has a ticket in IU pool and SLA is passed. CCA right action is ... ?", a: "Create delay ticket and inform CST SLA with 1 day", category: "SLA" },
+            { id: 44, q: "In case customer Contact us and requested to change box without any technical problem, CCA right action will be ... ?", a: "Inform the customer that this is not available", category: "Wiring & Hardware" },
+            { id: 45, q: "CST complains from Data Down case and CCA found the below error in ADF tool. CCA right action is ... ?", a: "Act according to major fault process and attach screenshot from major fault message on SR", category: "Major Fault" },
+            { id: 46, q: "Customer Follow up escalated ticket Wrong Card and Port and the TKT Still within SLA, So right SR is:", a: "FBB Tech Problem>Wrong Card and port>Follow Up", category: "SR Creation" },
+            { id: 47, q: "Customer informed that the internet is working but slow, and after CCA checked the quota it was found that the customer exceeded the quota. The right SR is ... ?", a: "FBB Tech Problem > Slowness – Download > Exceed Quota", category: "SR Creation" },
+            { id: 48, q: "TKT Data Down with the below update, and CST called us after 2 days from the update. CA right action is ... ?", a: "Re-troubleshoot case with customer", category: "Data Down" },
+            { id: 49, q: "CST has this ticket in IU pool and called us on 24 Aug 2024, and the ticket is still in IU. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up After SLA", category: "SR Creation" },
+            { id: 50, q: "Way of communication if CST has escalated Voice case", a: "Call or SMS or Recorded message", category: "Communication" },
+            { id: 51, q: "In physical instability case problem solved after CST connected from main wall outlet CCA right action", a: "Inform customer that problem solved", category: "Physical Instability" },
+            { id: 52, q: "CST has ticket WCAP with update Re-splitted on correct frame, CCA right action is ... ?", a: "Re-troubleshoot the case", category: "WCAP" },
+            { id: 53, q: "Voice Down ticket with update like the below and CST still has the same problem, CCA action will be ... ?", a: "Troubleshoot as Voice Verification", category: "Voice Issues" },
+            { id: 54, q: "Customer has a Physical Instability ticket escalated to IU on 17/02/2025 at 5:00 AM, and the customer called us on 17/02/2025 at 5:15 PM to follow up on his problem. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up", category: "SR Creation" },
+            { id: 55, q: "CST Contact us complaining that the internet is not working and has TKT Data and Voice Down escalated to IU two days ago. CCA right action is ... ?", a: "Inform customer 1 Day SLA and create delay ticket on Ireport/cases", category: "SLA" },
+            { id: 56, q: "While escalating Physical Instability, CCA must inform the customer to keep his CPE turned on.", a: "False", category: "Physical Instability" },
+            { id: 57, q: "It's not mandatory to inform CST to leave the CPE power turned on while escalating Need Optimization case", a: "FALSE", category: "Need Optimization" },
+            { id: 58, q: "BLQ escalated to IU with status.......", a: "Open", category: "BLQ" },
+            { id: 59, q: "CCA shouldn't inform customer with ticket ID", a: "FALSE", category: "General" },
+            { id: 60, q: "Voice down had been escalated at 10:00 PM Yesterday, customer is calling today at 8:30 PM, CCA will consider the case as delayed.", a: "FALSE", category: "Voice Issues" },
+            { id: 61, q: "In case the customer paid his landline bills in receiving period and voice not working there is no sending and receiving, CCA should follow the normal troubleshooting steps and escalate the case if needed.", a: "True", category: "Billing & Suspension" },
+            { id: 62, q: "In case customer requests to change main wire without any technical problem, CCA should Escalate TKT normally", a: "FALSE", category: "Wiring & Hardware" },
+            { id: 63, q: "CST has Ticket Data Down with Update Morkzat, So CCA will Inform CST with SLA:", a: "3 Days", category: "SLA" },
+            { id: 65, q: "CST complains that the internet is not working, and during T.S CCA found that there are 5 logs during the last 12 hours and no logs during the last 3 hours. CCA will handle the case as ... ?", a: "Data Down", category: "Data Down" },
+            { id: 66, q: "If Data Down case need to be escalated for the third time SLA will be:", a: "1 day", category: "SLA" },
+            { id: 67, q: "CCA should attach screen shot from CST360 / Matrix for TDM Attainable & Configured Speed in case not Supported by Assia.", a: "TRUE", category: "Tools & Systems" },
+            { id: 68, q: "While escalation of voice down should inform CST to leave CPE power turned on?", a: "FALSE", category: "Voice Issues" },
+            { id: 69, q: "Right Path to get Bad line quality topic from wiki:", a: "Front Line - Physical Cases - Physical Instability Cases - BLQ", category: "Wiki & Knowledge" },
+            { id: 70, q: "In case CST informs us to not close the ticket till testing the service from his side Which SR CCA will create...?", a: "FBB Tech Problem ---- Voice Down --- CST will test the service", category: "SR Creation" },
+            { id: 71, q: "Technical visits should be for Up customers only.", a: "True", category: "Maintenance" },
+            { id: 72, q: "In case of service recommendation speed Not avail on Assia CCA Right action:", a: "Change observation period then re-Check", category: "BLQ" },
+            { id: 73, q: "While escalating a physical instability case, CCA should check voice verification.", a: "True", category: "Physical Instability" },
+            { id: 74, q: "Voice down case will be escalated to IU with ..... Status", a: "Open", category: "Voice Issues" },
+            { id: 75, q: "Way of communication for Installation Visit", a: "Phone call Only", category: "Communication" },
+            { id: 76, q: "In case WCAP CST disconnect phone cable from CPE and ADSL still UP, It is CPE Problem:", a: "True", category: "WCAP" },
+            { id: 77, q: "Way of communication while escalating Physical Instability contradiction is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
+            { id: 78, q: "Cst has physical instability TKT with this IU update and Cst called us complaining from the same issue, CST Supported By ASSIA, After connecting from main and run Assia Result was Technical dispatch is recommended Your Action", a: "Re-Escalate the Ticket to IU Pool", category: "Physical Instability" },
+            { id: 79, q: "In case customer asked to change main wire as it's not long enough which SR you will create ..?", a: "FBB Tech Problem-Voice Down-Change Main Wire From Box", category: "SR Creation" },
+            { id: 80, q: "In case Customer requests to change main wire due to technical problem", a: "CCA should follow the technical problem", category: "Wiring & Hardware" }
+        ];
+
+        // ==================== EXACT MATCH ENGINE (SIMPLE & FAST) ====================
+        const exactMatchEngine = {
+            // Normalize text for comparison
+            normalize(text) {
+                return text.toLowerCase().trim()
+                    .replace(/[^a-z0-9\s\.]/g, '')
+                    .replace(/\s+/g, ' ');
+            },
+            
+            // Find exact match
+            findMatch(query) {
+                const normalizedQuery = this.normalize(query);
+                
+                for (let i = 0; i < qaDatabase.length; i++) {
+                    const normalizedDoc = this.normalize(qaDatabase[i].q);
+                    
+                    if (normalizedQuery === normalizedDoc) {
+                        return {
+                            found: true,
+                            data: qaDatabase[i],
+                            index: i
+                        };
+                    }
+                }
+                
+                return {
+                    found: false,
+                    data: null,
+                    index: -1
+                };
+            }
+        };
+
+        // ==================== DISPLAY FUNCTIONS ====================
+        function displayFoundResult(data, searchTime) {
+            const resultArea = document.getElementById('resultArea');
+            
+            document.getElementById('matchStatus').textContent = '✅ Found';
+            document.getElementById('matchCount').textContent = '1';
+            document.getElementById('searchTime').textContent = searchTime + 'ms';
+            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-check-circle" style="color:#059669;"></i> Exact match found!';
+            
+            const matchIndicator = document.getElementById('matchIndicator');
+            matchIndicator.style.display = 'inline-flex';
+            matchIndicator.className = 'match-indicator match-found';
+            matchIndicator.innerHTML = '<i class="fas fa-check-circle"></i> MATCH FOUND';
+
+            resultArea.className = 'result-area result-found';
+            resultArea.innerHTML = `
+                <div class="result-found-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="found-text">
+                        <div class="found-title">✅ Exact Match Found</div>
+                        <div class="found-subtitle">Question #${data.id} from database</div>
+                    </div>
+                    <div class="question-number">#${data.id}</div>
+                </div>
+                
+                <div class="question-display">
+                    <div class="question-display-label">
+                        <i class="fas fa-question-circle"></i> Question
+                    </div>
+                    <div class="question-display-text">${data.q}</div>
+                </div>
+                
+                <div class="answer-display">
+                    <div class="answer-display-label">
+                        <i class="fas fa-check-circle"></i> Correct Answer
+                    </div>
+                    <div class="answer-display-text">${data.a}</div>
+                    <span class="answer-category">
+                        <i class="fas fa-folder"></i> ${data.category || 'General'}
+                    </span>
+                </div>
+            `;
+        }
+
+        function displayNotFoundResult(query) {
+            const resultArea = document.getElementById('resultArea');
+            
+            document.getElementById('matchStatus').textContent = '❌ Not Found';
+            document.getElementById('matchCount').textContent = '0';
+            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-exclamation-circle" style="color:#dc2626;"></i> No exact match found';
+            
+            const matchIndicator = document.getElementById('matchIndicator');
+            matchIndicator.style.display = 'inline-flex';
+            matchIndicator.className = 'match-indicator match-not-found';
+            matchIndicator.innerHTML = '<i class="fas fa-times-circle"></i> NO MATCH';
+
+            resultArea.className = 'result-area result-not-found';
+            resultArea.innerHTML = `
+                <div class="icon-circle">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>No Exact Match Found</h3>
+                <p>The question you entered does not match any of the 80 Q&A in the database.</p>
+                <p style="margin-top:10px; font-size:0.82em; color:#94a3b8;">
+                    <i class="fas fa-lightbulb" style="color:#f59e0b;"></i> 
+                    Tip: Make sure you copied the exact question text. Click "Show All Questions" to browse manually.
+                </p>
+            `;
+        }
+
+        function displayAllQuestionsList() {
+            const resultArea = document.getElementById('resultArea');
+            
+            document.getElementById('matchStatus').textContent = '📋 All';
+            document.getElementById('matchCount').textContent = qaDatabase.length;
+            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-list"></i> Showing all 80 Q&A';
+            
+            const matchIndicator = document.getElementById('matchIndicator');
+            matchIndicator.style.display = 'none';
+
+            resultArea.className = 'result-area result-all';
+            resultArea.innerHTML = `
+                <div class="result-all-header">
+                    <i class="fas fa-list"></i>
+                    All 80 Questions & Answers — Click any to auto-fill search
+                </div>
+                <div class="result-all-grid">
+                    ${qaDatabase.map(item => `
+                        <div class="result-all-item" onclick="selectQuestion(${item.id})" title="Click to search this question">
+                            <div class="item-num">#${item.id}</div>
+                            <div class="item-text">${item.q.substring(0, 120)}${item.q.length > 120 ? '...' : ''}</div>
+                            <div class="item-category">${item.category || 'General'}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectQuestion(id) {
+            const item = qaDatabase.find(q => q.id === id);
+            if (item) {
+                document.getElementById('searchInput').value = item.q;
+                document.getElementById('btnClear').style.display = 'inline-flex';
+                performSearch(item.q);
+                // Scroll to top to see result
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==================== SEARCH FUNCTION ====================
+        function performSearch(query) {
+            const startTime = performance.now();
+            
+            if (!query || !query.trim()) {
+                displayAllQuestionsList();
+                document.getElementById('searchTime').textContent = '0ms';
+                document.getElementById('matchStatus').textContent = '-';
+                document.getElementById('matchCount').textContent = '-';
+                document.getElementById('matchIndicator').style.display = 'none';
+                document.getElementById('searchStatus').innerHTML = '<i class="fas fa-info-circle"></i> Type or paste exact question';
+                return;
+            }
+
+            const result = exactMatchEngine.findMatch(query);
+            const endTime = performance.now();
+            const searchTime = (endTime - startTime).toFixed(1);
+
+            if (result.found) {
+                displayFoundResult(result.data, searchTime);
+            } else {
+                displayNotFoundResult(query);
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('btnClear').style.display = 'none';
+            document.getElementById('matchIndicator').style.display = 'none';
+            document.getElementById('searchTime').textContent = '0ms';
+            document.getElementById('matchStatus').textContent = '-';
+            document.getElementById('matchCount').textContent = '-';
+            displayAllQuestionsList();
+        }
+
+        function showAllQuestions() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('btnClear').style.display = 'none';
+            document.getElementById('matchIndicator').style.display = 'none';
+            document.getElementById('searchTime').textContent = '0ms';
+            document.getElementById('matchStatus').textContent = '-';
+            document.getElementById('matchCount').textContent = '-';
+            displayAllQuestionsList();
+        }
+
+        // ==================== STICKY OBSERVER ====================
+        function initStickyObserver() {
+            const searchWrapper = document.getElementById('searchWrapper');
+            
+            let sentinel = document.getElementById('stickySentinel');
+            if (!sentinel) {
+                sentinel = document.createElement('div');
+                sentinel.id = 'stickySentinel';
+                sentinel.style.cssText = 'position: absolute; top: -1px; height: 1px; width: 100%; pointer-events: none;';
+                searchWrapper.parentElement.insertBefore(sentinel, searchWrapper);
+            }
+            
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (!entry.isIntersecting) {
+                        searchWrapper.classList.add('is-sticky');
+                    } else {
+                        searchWrapper.classList.remove('is-sticky');
+                    }
+                },
+                {
+                    threshold: 1.0,
+                    rootMargin: '-10px 0px 0px 0px'
+                }
+            );
+
+            observer.observe(sentinel);
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initStickyObserver();
+            
+            // Show all questions initially
+            displayAllQuestionsList();
+            document.getElementById('totalQ').textContent = qaDatabase.length;
+            document.getElementById('searchTime').textContent = '0ms';
+            document.getElementById('matchStatus').textContent = '-';
+            document.getElementById('matchCount').textContent = '-';
+
+            const searchInput = document.getElementById('searchInput');
+            const btnClear = document.getElementById('btnClear');
+            let debounceTimer;
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim();
+
+                if (query) {
+                    btnClear.style.display = 'inline-flex';
+                } else {
+                    btnClear.style.display = 'none';
+                }
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+
+            // Ctrl+Enter for immediate search
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    clearTimeout(debounceTimer);
+                    performSearch(e.target.value.trim());
+                }
+            });
+
+            btnClear.style.display = 'none';
+        });
+
+        console.log('🚀 CCA Exact Match System - بحث ذكي من مؤمن أحمد');
+        console.log('📊 80 Q&A Loaded - Exact Match Only');
+        console.log('📌 Sticky Search Box Active');
+    </script>
+</body>
+</html>

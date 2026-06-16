@@ -629,11 +629,11 @@
                 <i class="fas fa-microchip icon"></i>
                 <span class="brand-name">بحث ذكي من مؤمن أحمد</span>
             </div>
-            <h1>CCA Technical Support - Exact Match System</h1>
+            <h1>CCA Technical Support - Smart Match System</h1>
             <div class="subtitle">
                 <span>⚡ 80 Q&A</span>
                 <span>•</span>
-                <span>🎯 Exact Match Only</span>
+                <span>🎯 Smart Flexible Matching</span>
                 <span>•</span>
                 <span>🚀 Instant Result</span>
             </div>
@@ -663,13 +663,13 @@
         <div class="search-wrapper" id="searchWrapper">
             <div class="search-container">
                 <div class="search-label">
-                    <i class="fas fa-search"></i> Search Your CCA Scenario (Exact Match)
+                    <i class="fas fa-search"></i> Search Your CCA Scenario (Smart Matching)
                 </div>
                 <div class="search-box">
                     <i class="fas fa-keyboard search-icon"></i>
                     <textarea 
                         id="searchInput" 
-                        placeholder="Paste the exact CCA scenario here...&#10;&#10;The system will find the EXACT match from 80 Q&A"
+                        placeholder="Paste the CCA scenario here...&#10;&#10;The system will find the match from 80 Q&A (ignores punctuation, extra spaces, etc.)"
                         autocomplete="off"
                         rows="3"
                     ></textarea>
@@ -682,7 +682,7 @@
                         <i class="fas fa-list"></i> Show All Questions
                     </button>
                     <span class="search-info-badge" id="searchStatus">
-                        <i class="fas fa-info-circle"></i> Type or paste exact question
+                        <i class="fas fa-info-circle"></i> Type or paste question
                     </span>
                     <span class="match-indicator" id="matchIndicator" style="display:none;"></span>
                 </div>
@@ -703,10 +703,10 @@
     <script>
         // ==================== CCA Q&A DATABASE ====================
         const qaDatabase = [
-            { id: 1, q: "In case customer paid his bill and active on BSS but line is suspended on CST 360 FV profile from port details, after remove temp suspension problem not solved CCA right action", a: "Escalate to IU", category: "Billing & Suspension" },
+            { id: 1, q: "In case customer paid his bill and active on BSS but line is suspended on CST 360 FV profile from port details, after remove temp suspension problem not solved CCA right action is escalate to IU", a: "TRUE", category: "Billing & Suspension" },
             { id: 2, q: "In case customer Contact us and requested to change main wire due to not long enough, CCA right action will be ... ?", a: "Escalate the case to IU", category: "Wiring & Hardware" },
             { id: 3, q: "Voice overlapping case will be escalated to", a: "IU Maintenance", category: "Voice Issues" },
-            { id: 4, q: "While you follow physical instability with Cst and there is major fault in ADF Tool like picture Your action is ..", a: "Act according to major fault process with attach screenshot", category: "Physical Instability" },
+            { id: 4, q: "While you follow physical instability with Cst and there is major fault in ADF Tool like picture Your action is ..", a: "Act according to major fault process with attach screenshot from matrix", category: "Physical Instability" },
             { id: 5, q: "BLQ case will be escalated to ... ?", a: "IU Maintenance", category: "BLQ" },
             { id: 6, q: "CST said that when he picks up the phone to call anyone he hears Radio sounds, CCA action will be ... ?", a: "Check if line belongs to Haya Karima Before Escalate as Voice Down", category: "Voice Issues" },
             { id: 7, q: "CST has a BLQ case. Clear View After Search result is Technical dispatch is recommended. What is the next step?", a: "Check connection type", category: "BLQ" },
@@ -714,7 +714,7 @@
             { id: 9, q: "CST has BLQ case Clear View output No DSL Physical Layer Issue Is Detected, NO Faults Exist, Line is very stable, service recommendation speed more than Current Sync Rate CCA action", a: "Escalate Need Optimization", category: "BLQ" },
             { id: 10, q: "While T.S with CST BLQ case, ASSIA clear view result is as below. CCA right action is ... ?", a: "Escalate Need Optimization", category: "BLQ" },
             { id: 11, q: "Customer Follow up his ticket Physical Instability and the TKT Has update Major Fault within First SLA, So right SR:", a: "FBB Tech Problem>Physical Instability>Major Fault within SLA", category: "SR Creation" },
-            { id: 12, q: "CST has a BLQ ticket with the below update, the line is supported by Assia, and the customer didn't change anything after the technician visit. After re-running the appropriate test", a: "Escalate Need Optimization", category: "BLQ" },
+            { id: 12, q: "CST has a BLQ ticket with the below update, the line is supported by Assia, and the customer didn't change anything after the technician visit. After re-running the appropriate test CCA action", a: "Re-escalate the case", category: "BLQ" },
             { id: 13, q: "In case CST in Barring Period in last 2 days, what is the next step?", a: "Ask CST to pay landline bills and stop T.S", category: "Billing & Suspension" },
             { id: 14, q: "If CST has Data Down case and ADSL led became up after SELT CCA Right action:", a: "Run ASSIA Clear then check real time result", category: "Data Down" },
             { id: 15, q: "CST has Need Optimization ticket .. escalated at 5:00 pm and CST call us at 5:30 pm CCA Will create SR...", a: "FBB Tech Problem - Need Optimization - Follow Up", category: "SR Creation" },
@@ -725,11 +725,11 @@
             { id: 20, q: "Technical Visits fees will be without VAT", a: "300 L.E and will be added on the monthly bill", category: "Billing & Fees" },
             { id: 21, q: "From TTS tool, CCA can know any update from third level pool as shown below by pressing on ... ?", a: "Item logs", category: "Tools & Systems" },
             { id: 22, q: "Line code for ADSL2+:", a: "G.992.5", category: "Technical Specs" },
-            { id: 23, q: "In case the customer has a Major Fault update, while there is no outage on CST360 and SLA is passed, CCA right action is ... ?", a: "Re-escalate the ticket again", category: "SLA" },
+            { id: 23, q: "In case the customer has a Major Fault update, while there is no outage on CST360 and SLA is passed, CCA right action is ... ?", a: "Re-escalate the ticket again", category: "Physical Instability" },
             { id: 24, q: "CST has a BLQ ticket with update working from exchange without visit update. CCA right action is ... ?", a: "Re-escalate the case to IU pool", category: "BLQ" },
-            { id: 25, q: "In physical instability contradiction IF System up time and DSL up time in HDM Tool as below picture and the same time customer didn't disconnect CPE or electricity down", a: "Check the contradiction carefully", category: "Physical Instability" },
-            { id: 26, q: "Cst has physical instability case, Assia result was as below cst connected from main wire direct, and cst has Faults in ASSIA your action", a: "Follow voice verification steps", category: "Physical Instability" },
-            { id: 27, q: "CST called us complaining from internet not stable, after search on ASSIA Tool by Account number we found that, and ADSL LED status while service is Down UP so next step", a: "Check CPE Connection", category: "Physical Instability" },
+            { id: 25, q: "In physical instability contradiction IF System up time and DSL up time in HDM Tool as below picture and the same time customer didn't disconnect CPE or electricity down", a: "Continue T.S then escalate if needed", category: "Physical Instability" },
+            { id: 26, q: "Cst has physical instability case, Assia result was as below cst connected from main wire direct, and cst has Faults in ASSIA your action", a: "Follow voice verification steps then Re-escalate", category: "Physical Instability" },
+            { id: 27, q: "CST called us complaining from internet not stable, after search on ASSIA Tool by Account number we found that, and ADSL LED status while service is Down UP so next step", a: "Escalate to IU with Down status", category: "Data Down" },
             { id: 28, q: "Need Optimization case SLA is ... ?", a: "1 H", category: "SLA" },
             { id: 29, q: "BLQ first time escalation SLA is ... ?", a: "1 day", category: "SLA" },
             { id: 30, q: "In case CST in Barring Period in first day, what is the next step?", a: "Inform CST to pay landline bills to avoid any impact on service, then continue T.S", category: "Billing & Suspension" },
@@ -737,36 +737,36 @@
             { id: 32, q: "Way of communication for Data Down is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
             { id: 33, q: "In case CST follows up his TKT Data Down and it passed SLA, the right SR is ... ?", a: "FBB Tech Problem > Data Down > Follow Up After SLA", category: "SR Creation" },
             { id: 34, q: "While T.S with CST BLQ Case, ASSIA clear view result is as the below, CCA Right action:", a: "Assure that port is not disabled and Re-Run the test again", category: "BLQ" },
-            { id: 35, q: "In case the ticket is returned with update Duplicated, CCA right action according to the customer's case is ... ?", a: "Create the following SR FBB Tech Problem > System Issues", category: "SR Creation" },
+            { id: 35, q: "In case the ticket is returned with update Duplicated, CCA right action according to the customer's case is ... ?", a: "Create the following SR FBB Tech Problem > System Issue > Duplicate Ticket", category: "SR Creation" },
             { id: 36, q: "SELT result as a below CCA Right Action:", a: "Check Connection Type", category: "Data Down" },
             { id: 37, q: "You can escalate a voice down case even for a suspended FBB account or suspended FBB package as long as there is no cancellation order.", a: "True", category: "Voice Issues" },
-            { id: 38, q: "In case CST has a Physical Instability TKT with the below update, and on 18/02/2025 the customer called us and informed us that he didn't receive a visit, CCA action will be", a: "Follow up with IU", category: "Physical Instability" },
+            { id: 38, q: "In case CST has a Physical Instability TKT with the below update, and on 18/02/2025 the customer called us and informed us that he didn't receive a visit, CCA action will be", a: "Re-escalate the case to IU", category: "Physical Instability" },
             { id: 39, q: "CST has noise problem not related to physical issue, CCA action will be ... ?", a: "Escalate Voice Down and mention noise issue", category: "Voice Issues" },
             { id: 40, q: "If CST informed that he has cut cable outside the flat, no need to check landline bills and escalate to IU directly:", a: "FALSE", category: "Wiring & Hardware" },
             { id: 41, q: "While escalating a Physical Instability contradiction, it should be escalated to ... ?", a: "IU", category: "Physical Instability" },
-            { id: 42, q: "In case of customer has physical instability in the same time Voice is down, the ticket will be escalated as voice down and not mandatory to mention that customer has Physical Instability", a: "FALSE", category: "Voice Issues" },
+            { id: 42, q: "In case of customer has physical instability in the same time Voice is down, the ticket will be escalated as voice down and not mandatory to mention that customer has Physical Instability", a: "FALSE", category: "Physical Instability" },
             { id: 43, q: "CST has a ticket in IU pool and SLA is passed. CCA right action is ... ?", a: "Create delay ticket and inform CST SLA with 1 day", category: "SLA" },
             { id: 44, q: "In case customer Contact us and requested to change box without any technical problem, CCA right action will be ... ?", a: "Inform the customer that this is not available", category: "General" },
             { id: 45, q: "CST complains from Data Down case and CCA found the below error in ADF tool. CCA right action is ... ?", a: "Act according to major fault process and attach screenshot from matrix", category: "Data Down" },
             { id: 46, q: "Customer Follow up escalated ticket Wrong Card and Port and the TKT Still within SLA, So right SR is:", a: "FBB Tech Problem>Wrong Card and port>Follow Up", category: "SR Creation" },
-            { id: 47, q: "Customer informed that the internet is working but slow, and after CCA checked the quota it was found that the customer exceeded the quota. The right SR is ... ?", a: "FBB Tech Problem>Slow Service>Quota Exceeded", category: "SR Creation" },
+            { id: 47, q: "Customer informed that the internet is working but slow, and after CCA checked the quota it was found that the customer exceeded the quota. The right SR is ... ?", a: "FBB Tech Problem > Data Down > Quota Exceeded", category: "SR Creation" },
             { id: 48, q: "TKT Data Down with the below update, and CST called us after 2 days from the update. CA right action is ... ?", a: "Re-troubleshoot case with customer", category: "Data Down" },
-            { id: 49, q: "CST has this ticket in IU pool and called us on 24 Aug 2024, and the ticket is still in IU. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up After SLA", category: "SLA" },
+            { id: 49, q: "CST has this ticket in IU pool and called us on 24 Aug 2024, and the ticket is still in IU. The right SR is ... ?", a: "FBB Tech Problem > Physical Instability > Follow Up After SLA", category: "SR Creation" },
             { id: 50, q: "Way of communication if CST has escalated Voice case", a: "Call or SMS or Recorded message", category: "Communication" },
             { id: 51, q: "In physical instability case problem solved after CST connected from main wall outlet CCA right action", a: "Inform customer that problem solved", category: "Physical Instability" },
             { id: 52, q: "CST has ticket WCAP with update Re-splitted on correct frame, CCA right action is ... ?", a: "Re-troubleshoot the case", category: "WCAP" },
             { id: 53, q: "Voice Down ticket with update like the below and CST still has the same problem, CCA action will be ... ?", a: "Troubleshoot as Voice Verification", category: "Voice Issues" },
             { id: 54, q: "Customer has a Physical Instability ticket escalated to IU on 17/02/2025 at 5:00 AM, and the customer called us on 17/02/2025 at 5:15 PM to follow up on his problem. The right SR is", a: "FBB Tech Problem > Physical Instability > Follow Up", category: "SR Creation" },
-            { id: 55, q: "CST Contact us complaining that the internet is not working and has TKT Data and Voice Down escalated to IU two days ago. CCA right action is ... ?", a: "Inform customer 1 Day SLA remains", category: "Voice Issues" },
+            { id: 55, q: "CST Contact us complaining that the internet is not working and has TKT Data and Voice Down escalated to IU two days ago. CCA right action is ... ?", a: "Inform customer 1 Day SLA from IU pool", category: "Communication" },
             { id: 56, q: "While escalating Physical Instability, CCA must inform the customer to keep his CPE turned on.", a: "False", category: "Physical Instability" },
             { id: 57, q: "It's not mandatory to inform CST to leave the CPE power turned on while escalating Need Optimization case", a: "FALSE", category: "Need Optimization" },
             { id: 58, q: "BLQ escalated to IU with status.......", a: "Open", category: "BLQ" },
             { id: 59, q: "CCA shouldn't inform customer with ticket ID", a: "FALSE", category: "General" },
             { id: 60, q: "Voice down had been escalated at 10:00 PM Yesterday, customer is calling today at 8:30 PM, CCA will consider the case as delayed.", a: "FALSE", category: "Voice Issues" },
-            { id: 61, q: "In case the customer paid his landline bills in receiving period and voice not working there is no sending and receiving, CCA should follow the normal troubleshooting steps", a: "TRUE", category: "Billing" },
+            { id: 61, q: "In case the customer paid his landline bills in receiving period and voice not working there is no sending and receiving, CCA should follow the normal troubleshooting steps", a: "TRUE", category: "Voice Issues" },
             { id: 62, q: "In case customer requests to change main wire without any technical problem, CCA should Escalate TKT normally", a: "FALSE", category: "Wiring & Hardware" },
             { id: 63, q: "CST has Ticket Data Down with Update Morkzat, So CCA will Inform CST with SLA:", a: "3 Days", category: "SLA" },
-            { id: 65, q: "CST complains that the internet is not working, and during T.S CCA found that there are 5 logs during the last 12 hours and no logs during the last 3 hours. CCA will handle this as", a: "Intermittent Issue", category: "Data Down" },
+            { id: 65, q: "CST complains that the internet is not working, and during T.S CCA found that there are 5 logs during the last 12 hours and no logs during the last 3 hours. CCA will handle the case as", a: "Data Down", category: "Data Down" },
             { id: 66, q: "If Data Down case need to be escalated for the third time SLA will be:", a: "1 day", category: "SLA" },
             { id: 67, q: "CCA should attach screen shot from CST360 / Matrix for TDM Attainable & Configured Speed in case not Supported by Assia.", a: "TRUE", category: "Tools & Systems" },
             { id: 68, q: "While escalation of voice down should inform CST to leave CPE power turned on?", a: "FALSE", category: "Voice Issues" },
@@ -779,52 +779,109 @@
             { id: 75, q: "Way of communication for Installation Visit", a: "Phone call Only", category: "Communication" },
             { id: 76, q: "In case WCAP CST disconnect phone cable from CPE and ADSL still UP, It is CPE Problem:", a: "True", category: "WCAP" },
             { id: 77, q: "Way of communication while escalating Physical Instability contradiction is ... ?", a: "Call or SMS or recorded message", category: "Communication" },
-            { id: 78, q: "Cst has physical instability TKT with this IU update and Cst called us complaining from the same issue, CST Supported By ASSIA, After connecting from main and run Assia result", a: "Check results carefully", category: "Physical Instability" },
+            { id: 78, q: "Cst has physical instability TKT with this IU update and Cst called us complaining from the same issue, CST Supported By ASSIA, After connecting from main and run Assia result", a: "Follow verification process", category: "Physical Instability" },
             { id: 79, q: "In case customer asked to change main wire as it's not long enough which SR you will create ..?", a: "FBB Tech Problem-Voice Down-Change Main Wire From Box", category: "SR Creation" },
             { id: 80, q: "In case Customer requests to change main wire due to technical problem", a: "CCA should follow the technical problem", category: "Wiring & Hardware" }
         ];
 
-        // ==================== EXACT MATCH ENGINE (SIMPLE & FAST) ====================
-        const exactMatchEngine = {
-            // Normalize text for comparison
+        // ==================== ADVANCED FLEXIBLE MATCHING ENGINE ====================
+        const flexibleMatchEngine = {
+            // Normalize text for comparison - removes all punctuation and normalizes spaces
             normalize(text) {
-                return text.toLowerCase().trim()
-                    .replace(/[^a-z0-9\s\.]/g, '')
-                    .replace(/\s+/g, ' ');
+                return text
+                    .toLowerCase()
+                    .trim()
+                    // Remove all punctuation marks (keep only alphanumeric and spaces)
+                    .replace(/[^\w\s]/g, '')
+                    // Replace multiple spaces with single space
+                    .replace(/\s+/g, ' ')
+                    // Remove common filler words that might differ
+                    .trim();
             },
-            
-            // Find exact match
+
+            // Extract words only
+            getWords(text) {
+                return this.normalize(text).split(/\s+/).filter(w => w.length > 0);
+            },
+
+            // Calculate similarity score between two strings
+            calculateSimilarity(query, dbQuestion) {
+                const queryWords = this.getWords(query);
+                const dbWords = this.getWords(dbQuestion);
+
+                if (queryWords.length === 0 || dbWords.length === 0) return 0;
+
+                // Count matching words (word-level matching)
+                let matchedWords = 0;
+                for (let word of queryWords) {
+                    if (dbWords.includes(word)) {
+                        matchedWords++;
+                    }
+                }
+
+                // Calculate match percentage
+                const maxLength = Math.max(queryWords.length, dbWords.length);
+                return (matchedWords / maxLength) * 100;
+            },
+
+            // Find best match using flexible matching
             findMatch(query) {
                 const normalizedQuery = this.normalize(query);
+                const queryLength = normalizedQuery.length;
                 
+                let bestMatch = null;
+                let bestScore = 0;
+
                 for (let i = 0; i < qaDatabase.length; i++) {
                     const normalizedDoc = this.normalize(qaDatabase[i].q);
                     
+                    // Exact match (highest priority)
                     if (normalizedQuery === normalizedDoc) {
                         return {
                             found: true,
                             data: qaDatabase[i],
-                            index: i
+                            index: i,
+                            matchType: 'exact',
+                            similarity: 100
+                        };
+                    }
+
+                    // Calculate similarity score
+                    const similarity = this.calculateSimilarity(query, qaDatabase[i].q);
+                    
+                    // Consider it a match if similarity is 85% or higher
+                    if (similarity > bestScore) {
+                        bestScore = similarity;
+                        bestMatch = {
+                            found: similarity >= 85,
+                            data: qaDatabase[i],
+                            index: i,
+                            matchType: similarity >= 85 ? 'flexible' : 'none',
+                            similarity: similarity
                         };
                     }
                 }
-                
-                return {
+
+                return bestMatch || {
                     found: false,
                     data: null,
-                    index: -1
+                    index: -1,
+                    matchType: 'none',
+                    similarity: 0
                 };
             }
         };
 
         // ==================== DISPLAY FUNCTIONS ====================
-        function displayFoundResult(data, searchTime) {
+        function displayFoundResult(data, searchTime, matchType, similarity) {
             const resultArea = document.getElementById('resultArea');
             
             document.getElementById('matchStatus').textContent = '✅ Found';
             document.getElementById('matchCount').textContent = '1';
             document.getElementById('searchTime').textContent = searchTime + 'ms';
-            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-check-circle" style="color:#059669;"></i> Exact match found!';
+            
+            const matchTypeText = matchType === 'exact' ? 'Exact match' : `Smart match (${similarity.toFixed(0)}%)`;
+            document.getElementById('searchStatus').innerHTML = `<i class="fas fa-check-circle" style="color:#059669;"></i> ${matchTypeText}`;
             
             const matchIndicator = document.getElementById('matchIndicator');
             matchIndicator.style.display = 'inline-flex';
@@ -838,8 +895,8 @@
                         <i class="fas fa-check-circle"></i>
                     </div>
                     <div class="found-text">
-                        <div class="found-title">✅ Exact Match Found</div>
-                        <div class="found-subtitle">Question #${data.id} from database</div>
+                        <div class="found-title">✅ Match Found</div>
+                        <div class="found-subtitle">Question #${data.id} - ${matchTypeText}</div>
                     </div>
                     <div class="question-number">#${data.id}</div>
                 </div>
@@ -868,7 +925,7 @@
             
             document.getElementById('matchStatus').textContent = '❌ Not Found';
             document.getElementById('matchCount').textContent = '0';
-            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-exclamation-circle" style="color:#dc2626;"></i> No exact match found';
+            document.getElementById('searchStatus').innerHTML = '<i class="fas fa-exclamation-circle" style="color:#dc2626;"></i> No match found';
             
             const matchIndicator = document.getElementById('matchIndicator');
             matchIndicator.style.display = 'inline-flex';
@@ -880,11 +937,11 @@
                 <div class="icon-circle">
                     <i class="fas fa-search"></i>
                 </div>
-                <h3>No Exact Match Found</h3>
+                <h3>No Match Found</h3>
                 <p>The question you entered does not match any of the 80 Q&A in the database.</p>
                 <p style="margin-top:10px; font-size:0.82em; color:#94a3b8;">
                     <i class="fas fa-lightbulb" style="color:#f59e0b;"></i> 
-                    Tip: Make sure you copied the exact question text. Click "Show All Questions" to browse manually.
+                    Tip: Try different wording or click "Show All Questions" to browse manually.
                 </p>
             `;
         }
@@ -937,16 +994,16 @@
                 document.getElementById('matchStatus').textContent = '-';
                 document.getElementById('matchCount').textContent = '-';
                 document.getElementById('matchIndicator').style.display = 'none';
-                document.getElementById('searchStatus').innerHTML = '<i class="fas fa-info-circle"></i> Type or paste exact question';
+                document.getElementById('searchStatus').innerHTML = '<i class="fas fa-info-circle"></i> Type or paste question';
                 return;
             }
 
-            const result = exactMatchEngine.findMatch(query);
+            const result = flexibleMatchEngine.findMatch(query);
             const endTime = performance.now();
             const searchTime = (endTime - startTime).toFixed(1);
 
             if (result.found) {
-                displayFoundResult(result.data, searchTime);
+                displayFoundResult(result.data, searchTime, result.matchType, result.similarity);
             } else {
                 displayNotFoundResult(query);
             }
@@ -1005,13 +1062,24 @@
         document.addEventListener('DOMContentLoaded', () => {
             initStickyObserver();
             displayAllQuestionsList();
-            
+
             const searchInput = document.getElementById('searchInput');
+            let searchTimeout;
+
             searchInput.addEventListener('input', () => {
-                const query = searchInput.value;
-                if (query && query.trim().length > 0) {
-                    performSearch(query);
-                    document.getElementById('btnClear').style.display = 'inline-flex';
+                clearTimeout(searchTimeout);
+                document.getElementById('btnClear').style.display = 'inline-flex';
+                
+                searchTimeout = setTimeout(() => {
+                    performSearch(searchInput.value);
+                }, 300); // 300ms delay for better performance
+            });
+
+            // Allow Enter key to trigger search
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    clearTimeout(searchTimeout);
+                    performSearch(searchInput.value);
                 }
             });
         });
